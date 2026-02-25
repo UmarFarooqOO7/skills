@@ -5,13 +5,13 @@ Agent skills for Claude Code and other AI coding assistants.
 ## Install
 
 ```bash
-npx skills add ArrHarper/skills
+npx skills add UmarFarooqOO7/skills
 ```
 
 Install a specific skill:
 
 ```bash
-npx skills add ArrHarper/skills/nextjs-app-router-patterns
+npx skills add UmarFarooqOO7/skills/nextjs-app-router-patterns
 ```
 
 ## Available Skills
