@@ -8,7 +8,9 @@ source: community
 
 # Next.js Mastery (v15/16 + React 19)
 
-Code examples for all patterns: [examples.md](examples.md)
+Code examples:
+- [examples-core.md](examples-core.md) — Components, routing, data fetching, mutations
+- [examples-platform.md](examples-platform.md) — Caching, errors, auth, i18n, security, proxy
 
 ## Breaking Changes from v14
 
@@ -46,31 +48,31 @@ app/
 
 ### 1. Server Components (default)
 
-Use for data fetching, secrets, heavy computation. Wrap slow data in `<Suspense>` to stream. Colocate data fetching — fetch in the component that renders the data. See [examples: streaming](examples.md#server-component--suspense-streaming).
+Use for data fetching, secrets, heavy computation. Wrap slow data in `<Suspense>` to stream. Colocate data fetching — fetch in the component that renders the data. See [examples: streaming](examples-core.md#server-component--suspense-streaming).
 
 ### 2. Client Components
 
-Add `'use client'` only for interactivity (hooks, event handlers, browser APIs). Use `useActionState` for Server Action state (replaces `useFormState`). Use `use()` to unwrap Promises passed from Server Components. See [examples: client](examples.md#client-component--useactionstate) and [examples: use()](examples.md#use-hook).
+Add `'use client'` only for interactivity (hooks, event handlers, browser APIs). Use `useActionState` for Server Action state (replaces `useFormState`). Use `use()` to unwrap Promises passed from Server Components. See [examples: client](examples-core.md#client-component--useactionstate) and [examples: use()](examples-core.md#use-hook).
 
 ### 3. Server Actions
 
-Mark with `'use server'`. Validate all inputs with Zod. Check auth before mutations. Return errors as values — don't throw for expected failures. Call `revalidateTag`/`revalidatePath` after mutations. See [examples: actions](examples.md#server-actions-with-validation).
+Mark with `'use server'`. Validate all inputs with Zod. Check auth before mutations. Return errors as values — don't throw for expected failures. Call `revalidateTag`/`revalidatePath` after mutations. See [examples: actions](examples-core.md#server-actions-with-validation).
 
 ### 4. Route Handlers
 
-Auth guard on every POST/PUT/DELETE. Zod schema validation on request body. Return proper status codes (201 created, 400 bad request, 401 unauthorized, 404 not found). GET handlers are uncached by default. See [examples: route handlers](examples.md#route-handlers).
+Auth guard on every POST/PUT/DELETE. Zod schema validation on request body. Return proper status codes (201 created, 400 bad request, 401 unauthorized, 404 not found). GET handlers are uncached by default. See [examples: route handlers](examples-core.md#route-handlers).
 
 ### 5. Parallel Routes
 
-Use `@slot` directories for independent loading states. Every slot **must** have `default.tsx`. Each slot streams independently via its own `loading.tsx`. See [examples: parallel](examples.md#parallel-routes).
+Use `@slot` directories for independent loading states. Every slot **must** have `default.tsx`. Each slot streams independently via its own `loading.tsx`. See [examples: parallel](examples-core.md#parallel-routes).
 
 ### 6. Intercepting Routes
 
-Use `(.)` prefix to intercept same-level routes (modals). Provide full-page fallback for direct navigation and refresh. Always include `default.tsx` in the `@modal` slot. See [examples: intercepting](examples.md#intercepting-routes).
+Use `(.)` prefix to intercept same-level routes (modals). Provide full-page fallback for direct navigation and refresh. Always include `default.tsx` in the `@modal` slot. See [examples: intercepting](examples-core.md#intercepting-routes).
 
 ### 7. Metadata & SEO
 
-Use `generateMetadata` for dynamic per-page metadata. Use `generateStaticParams` for static generation. Call `notFound()` when data doesn't exist. See [examples: metadata](examples.md#metadata-and-seo).
+Use `generateMetadata` for dynamic per-page metadata. Use `generateStaticParams` for static generation. Call `notFound()` when data doesn't exist. See [examples: metadata](examples-core.md#metadata-and-seo).
 
 ## Caching
 
@@ -103,7 +105,7 @@ Enable with `cacheComponents: true` in `next.config.ts`. Replaces `unstable_cach
 | `weeks` | 5min | 1week | 30days |
 | `max` | 5min | 30days | 1year |
 
-See [examples: use cache](examples.md#caching--use-cache-directive).
+See [examples: use cache](examples-platform.md#caching--use-cache-directive).
 
 ## Error Handling
 
@@ -114,7 +116,7 @@ See [examples: use cache](examples.md#caching--use-cache-directive).
 - **Production** — only `digest` (hash) is sent to client, not the error message
 - **`reset()`** — re-render the segment without a full page reload
 
-See [examples: errors](examples.md#error-handling).
+See [examples: errors](examples-platform.md#error-handling).
 
 ## Auth (Auth.js v5)
 
@@ -124,7 +126,7 @@ See [examples: errors](examples.md#error-handling).
 - Protect routes in `proxy.ts` via `authorized` callback
 - **Always verify auth in Server Actions individually** — don't rely solely on proxy
 
-See [examples: auth](examples.md#authjs-v5-integration).
+See [examples: auth](examples-platform.md#authjs-v5-integration).
 
 ## Security
 
@@ -133,7 +135,7 @@ See [examples: auth](examples.md#authjs-v5-integration).
 - `NEXT_PUBLIC_` values are frozen at build time — use API routes for runtime-configurable public values
 - All `.env*.local` files in `.gitignore`
 
-See [examples: security](examples.md#security-headers).
+See [examples: security](examples-platform.md#security-headers).
 
 ## Internationalization
 
@@ -142,7 +144,7 @@ See [examples: security](examples.md#security-headers).
 - `generateStaticParams` for static rendering per locale
 - Libraries: next-intl, next-international, paraglide-next
 
-See [examples: i18n](examples.md#internationalization).
+See [examples: i18n](examples-platform.md#internationalization).
 
 ## Tooling (v16)
 
