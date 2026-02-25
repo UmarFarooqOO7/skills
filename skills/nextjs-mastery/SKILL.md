@@ -1,5 +1,5 @@
 ---
-name: nextjs-app-router-patterns
+name: nextjs-mastery
 description: Next.js 15/16 App Router patterns for Server Components, streaming, parallel routes, intercepting routes, Server Actions, route handlers, caching, and metadata. Use when building Next.js applications, implementing SSR/SSG, choosing between Server and Client Components, or optimizing data fetching and caching.
 allowed-tools: Read, Write, Edit, Glob, Grep
 risk: low
